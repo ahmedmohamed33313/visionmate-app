@@ -1,1 +1,6 @@
-# VisionMate. Android app APK for the VisionMate smart vision assistant. Download VisionMate.apk, allow install from unknown sources, then set the Server address on the login screen.
+# VisionMate (moved)
+
+This repo only pointed to the Android APK. Everything now lives in one place:
+
+- Source code (Django backend + Flutter app): https://github.com/ahmedmohamed33313/visionmate-source
+- Download the APK: https://github.com/ahmedmohamed33313/visionmate-source/releases/latest
