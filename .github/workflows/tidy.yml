@@ -1,0 +1,26 @@
+name: tidy
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tidy repo
+        run: |
+          set -e
+          git rm -q VisionMate.apk probe.py vm.tgz
+          cat > README.md <<'EOF'
+          # VisionMate (moved)
+
+          This repo only pointed to the Android APK. Everything now lives in one place:
+
+          - Source code (Django backend + Flutter app): https://github.com/ahmedmohamed33313/visionmate-source
+          - Download the APK: https://github.com/ahmedmohamed33313/visionmate-source/releases/latest
+          EOF
+          git config user.name "Ahmed Mohamed Hakem"
+          git config user.email "363196770+ahmedmohamed33313@users.noreply.github.com"
+          git add -A
+          git commit -m "Point to visionmate-source, remove APK and stray files (APK is now a Release)"
+          git push
